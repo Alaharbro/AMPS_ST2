@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Generator de albume</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+<header class="topbar">
+<div class="brand">
+<div class="logo"></div>
+<div>
+<h1>Generator de albume</h1>
+</div>
+</div>
+
+<div class="top-actions">
+<button id="btnNewAlbum" class="btn">Album nou</button>
+<button id="btnExportHtml" class="btn btn-primary">Export HTML</button>
+<button id="btnExportJson" class="btn">Export JSON</button>
+</div>
+</header>
+
+<main class="app">
+
+<!-- SIDEBAR -->
+<aside class="hud sidebar panel">
+
+<h2>Albume</h2>
+
+<input id="albumSearch" type="search"
+placeholder="Caută album..."/>
+
+<div class="album-form">
+
+<input id="albumTitle"
+placeholder="Titlu album"/>
+
+<textarea id="albumDesc"
+rows="3"
+placeholder="Descriere"></textarea>
+
+<div class="row">
+<button id="btnSaveAlbum"
+class="btn btn-primary">Salvează</button>
+
+<button id="btnDeleteAlbum"
+class="btn btn-danger">Șterge</button>
+</div>
+
+</div>
+
+<div id="albumList"
+class="album-list"></div>
+
+</aside>
+
+<!-- WORKSPACE -->
+<section class="hud workspace panel">
+
+<div class="workspace-top">
+
+<div>
+<h2 id="activeAlbumName">
+Niciun album selectat
+</h2>
+
+<p id="activeAlbumMeta"
+class="muted">
+Creează un album.
+</p>
+</div>
+
+<div class="tools">
+
+<label class="btn file-btn">
+<input id="fileInput"
+type="file"
+accept="image/*"
+multiple/>
+Adaugă imagini
+</label>
+
+<button id="btnClearPhotos"
+class="btn">
+Șterge toate
+</button>
+
+</div>
+</div>
+
+<div class="workspace-body">
+
+<div id="photoGrid"
+class="grid"></div>
+
+<div id="detailsPane"
+class="details">
+
+<div id="detailsEmpty"
+class="details-empty">
+Selectează fotografie
+</div>
+
+<div id="detailsCard"
+class="details-card hidden">
+
+<img id="detailImg"/>
+
+<input id="photoName"
+placeholder="Nume"/>
+
+<textarea id="photoDesc"
+rows="4"
+placeholder="Descriere"></textarea>
+
+<div class="row">
+<button id="btnSetCover"
+class="btn btn-primary">
+Salveaza
+</button>
+
+<button id="btnDeletePhoto"
+class="btn btn-danger">
+Șterge
+</button>
+</div>
+
+<div id="photoInfo"
+class="muted small"></div>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
